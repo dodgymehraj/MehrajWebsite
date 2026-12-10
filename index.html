@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Turbo Lap - My Racing Corner</title>
+<link rel="stylesheet" href="css/style.css" type="text/css">
+</head>
+<body>
+<div class="page">
+<div class="header">
+<a href="index.html" id="logo"><img src="images/logo.png" alt="Turbo Lap logo"></a>
+<ul>
+<li class="selected">
+<a href="index.html">Home</a> <span>Start here</span>
+</li>
+<li>
+<a href="about.html">About</a> <span>Who I am</span>
+</li>
+<li>
+<a href="news.html">News</a> <span>Latest posts</span>
+</li>
+<li>
+<a href="contact.html">Contact</a> <span>Say hello</span>
+</li>
+</ul>
+<div class="featured">
+<h2>Born to race.</h2>
+<p>
+Turbo Lap is my personal racing corner. I write about the tracks I love, the cars that make my heart beat faster and the race days I never want to miss. Have a look around and try my lap time calculator below.
+</p>
+<a href="about.html">view more</a>
+</div>
+</div>
+<div class="body">
+<div class="sidebar">
+<div>
+<h3>Connect</h3>
+<a href="#" id="twitter">x</a> <a href="#" id="fb">fb</a> <a href="#" id="googleplus">g</a>
+</div>
+<div>
+<div>
+<h3>Fast reads</h3>
+<ul>
+<li>
+<h4><a href="news.html">Best tracks</a></h4>
+<p>
+My top circuits to watch.
+</p>
+</li>
+<li>
+<h4><a href="news.html">Race day tips</a></h4>
+<p>
+What to pack and where to sit.
+</p>
+</li>
+<li>
+<h4><a href="news.html">Car spotting</a></h4>
+<p>
+Rare cars I have seen.
+</p>
+</li>
+</ul>
+</div>
+</div>
+<div>
+<div>
+<h3>Quick links</h3>
+<ul>
+<li>
+<h4><a href="news.html">Race calendar</a></h4>
+<p>
+Dates I never miss.
+</p>
+</li>
+<li>
+<h4><a href="news.html">My garage</a></h4>
+<p>
+Models I would love to own.
+</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="content">
+<div id="template-link">
+Original template: <a href="https://freewebsitetemplates.com/preview/carracingwebtemplate/index.html" target="_blank">Car Racing Website Template (freewebsitetemplates.com/preview/carracingwebtemplate)</a>
+</div>
+<h1>Welcome to the Paddock</h1>
+<div id="lap-calc">
+<h3>Lap Time Calculator</h3>
+<p>Enter the track length, the average speed and the number of laps.</p>
+<input type="text" id="trackKm" placeholder="Track (km)">
+<input type="text" id="speedKmh" placeholder="Speed (km/h)">
+<input type="text" id="lapCount" placeholder="Laps">
+<button type="button" onclick="calcLap()">CALCULATE</button>
+<p id="lapResult"></p>
+</div>
+<a href="#"><img src="images/main-photo.jpg" alt="Race day at the circuit"></a>
+<p>
+Racing is more than speed for me. It is the sound of the engines on the start line, the smell of warm tyres and the quiet moment before the lights go out. On this website I collect the things I enjoy most about motorsport.
+</p>
+<p>
+I am still learning, so every race weekend teaches me something new about strategy, teamwork and patience. Read my news page to follow my latest posts, or send me a message on the contact page.
+</p>
+</div>
+</div>
+<div class="footer">
+<ul>
+<li>
+<a href="index.html">Home</a>
+</li>
+<li>
+<a href="about.html">About</a>
+</li>
+<li>
+<a href="news.html">News</a>
+</li>
+<li>
+<a href="contact.html">Contact</a>
+</li>
+</ul>
+<p>
+&#169; Turbo Lap &nbsp;|&nbsp; Mehraj Shah &nbsp;|&nbsp; ID: 25229039
+</p>
+</div>
+</div>
+<script>
+// Welcome pop-up (home page only)
+window.onload = function () {
+alert("Welcome to Turbo Lap! Start your engines and enjoy the website.");
+};
+
+// My own function: lap time calculator that takes user input
+function calcLap() {
+var km = parseFloat(document.getElementById("trackKm").value);
+var speed = parseFloat(document.getElementById("speedKmh").value);
+var laps = parseInt(document.getElementById("lapCount").value, 10);
+var out = document.getElementById("lapResult");
+if (isNaN(km) || isNaN(speed) || isNaN(laps) || km <= 0 || speed <= 0 || laps <= 0) {
+out.innerText = "Please type three positive numbers.";
+return;
+}
+var lapSeconds = (km / speed) * 3600;
+var totalSeconds = lapSeconds * laps;
+out.innerText = "One lap: " + fmt(lapSeconds, true) + "  |  " + laps + " laps: " + fmt(totalSeconds, false);
+}
+function fmt(sec, withMs) {
+var h = Math.floor(sec / 3600);
+var m = Math.floor((sec % 3600) / 60);
+var s = sec % 60;
+var sText = withMs ? s.toFixed(3) : Math.floor(s);
+if (!withMs || h > 0) { return h + "h " + m + "m " + sText + "s"; }
+return m + "m " + sText + "s";
+}
+</script>
+</body>
+</html>
